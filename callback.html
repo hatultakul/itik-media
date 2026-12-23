@@ -21,11 +21,11 @@
 <body>
 <main>
   <h1 id="h">מחברים את טיקטוק ל־itik</h1>
-  <p id="lead">להעתיק את הקוד הזה ולהדביק אותו בטרמינל, איפה ש־<span dir="ltr">tiktok.py setup</span> מחכה לו.
+  <p id="lead">עוד לחיצה אחת: ״העתקה״. החלון ״חיבור טיקטוק״ קולט את הקוד לבד, ואין צורך להדביק.
      הקוד חד־פעמי ותקף לכמה דקות.</p>
   <code id="code">…</code>
   <button id="copy" type="button">העתקה</button>
-  <p dir="ltr" style="text-align:left">Copy this one-time code into the terminal where <b>tiktok.py setup</b> is waiting.</p>
+  <p dir="ltr" style="text-align:left">Press the button: the connection window picks the code up. (With <b>tiktok.py setup</b>, paste it in the terminal.)</p>
 </main>
 <script>
   const q = new URLSearchParams(location.search);
@@ -39,7 +39,7 @@
   } else if (code) {
     el.textContent = code;
     document.getElementById("copy").onclick = async () => {
-      try { await navigator.clipboard.writeText(code); document.getElementById("copy").textContent = "הועתק"; }
+      try { await navigator.clipboard.writeText(code); document.getElementById("copy").textContent = "הועתק, אפשר לחזור לחלון"; }
       catch { getSelection().selectAllChildren(el); }
     };
   } else {
